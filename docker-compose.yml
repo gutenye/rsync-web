@@ -1,12 +1,15 @@
 services:
   rsync-web:
-    build: .
+    image: gutenye/rsync-web
+    build:
+      platforms:
+        - linux/arm64   
+        - linux/amd64
     container_name: rsync-web
     ports:
       - "8856:8856"
     volumes:
-      - "/vol1:/home:ro"
-      - "/vol02:/data"
+      - "./data:/data"
       - "/etc/timezone:/etc/timezone:ro"
       - "/etc/localtime:/etc/localtime:ro"
     environment:
